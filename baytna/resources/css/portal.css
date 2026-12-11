@@ -1,0 +1,53 @@
+@import 'tailwindcss';
+
+@source '../views/portal';
+@source '../views/components/portal';
+@source '../views/landing.blade.php';
+
+/* Tenant portal tokens. Inherits the landlord panel's teal; teal-700 carries white text (5.5:1). */
+@theme {
+    --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Arabic', Tahoma, sans-serif;
+
+    --color-ground: #f8fafc;
+    --color-ink: #0f172a;
+    --color-ink-soft: #475569;
+    --color-line: #e2e8f0;
+
+    --color-brand: #0f766e;
+    --color-brand-strong: #115e59;
+    --color-brand-soft: #ccfbf1;
+    --color-brand-tint: #f0fdfa;
+
+    --color-danger: #b91c1c;
+    --color-danger-dot: #dc2626;
+    --color-danger-soft: #fef2f2;
+    --color-warning: #92400e;
+    --color-warning-dot: #f59e0b;
+    --color-warning-soft: #fffbeb;
+    --color-success: #166534;
+    --color-success-soft: #dcfce7;
+
+    --radius-card: 14px;
+    --shadow-card: 0 1px 2px rgb(15 23 42 / 0.06), 0 2px 8px rgb(15 23 42 / 0.04);
+}
+
+@layer base {
+    html { -webkit-text-size-adjust: 100%; }
+    body { @apply bg-ground text-ink antialiased; caret-color: var(--color-brand); }
+    ::selection { background: var(--color-brand-soft); color: var(--color-ink); }
+    :focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; border-radius: 6px; }
+    a { text-underline-offset: 3px; }
+    .num { font-variant-numeric: tabular-nums; }
+}
+
+@layer components {
+    .card { @apply rounded-[var(--radius-card)] bg-white shadow-[var(--shadow-card)]; }
+    .btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 text-[15px] font-semibold transition-colors duration-150; }
+    .btn-primary { @apply bg-brand text-white hover:bg-brand-strong active:bg-brand-strong; }
+    .btn-quiet { @apply border border-brand text-brand hover:bg-brand-tint; }
+    .field { @apply block w-full min-h-11 rounded-xl border border-slate-300 bg-white px-3.5 text-base text-ink placeholder:text-slate-500 focus:border-brand focus:ring-2 focus:ring-brand/30 focus:outline-none; }
+    .label { @apply mb-1.5 block text-sm font-semibold text-ink; }
+    .hint { @apply mt-1.5 text-sm text-ink-soft; }
+    .error { @apply mt-1.5 text-sm font-medium text-danger; }
+    .pill { @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap; }
+}
